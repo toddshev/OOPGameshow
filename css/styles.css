@@ -4,8 +4,9 @@
 /* Variables */
 
 :root {
+/*  --color-win: #4048c0; */
   --color-win: #4048c0;
-  --color-lose: #534747;
+  --color-lose: #9e8181;
   --color-start: #5b85b7;
   --color-neutral: #445069;
   --color-neutral-light: #D2D2D2;
@@ -29,6 +30,7 @@ body {
   flex-direction: column;
   display: flex;
   height: 100vh;
+  background-color: eggshell;
 }
 
 li, ol, ul {
@@ -43,7 +45,6 @@ h2 {
   margin: 0;
   color:#eeb805;
   font-style: italic;
-
 }
 
 h1 {
@@ -175,7 +176,8 @@ button {
   display: flex;
   flex-direction: column;
   position: fixed;
-  color: #FFFFFF;
+ /* color: #FFFFFF; */
+  color: var(--color-neutral-light);
   justify-content: center;
   top: 0;
   bottom: 0;

@@ -20,6 +20,7 @@ class Game {
         this.activePhrase = this.getRandomPhrase();
         this.activePhrase.addPhraseToDisplay();
     }
+
     /**
      * Selects random phrase from phrases array
      * @returns {Object} Phrase object chosen to be used
@@ -80,8 +81,8 @@ class Game {
     gameOver(gameWon){
         const win = 'Congratulations.  You have solved the phrase.';
         const lose = "I am sorry, you have lost this round.";
-
         overlayDiv.style.display = 'block';
+
         if (gameWon) {
             gameOverMsg.innerHTML = win;
             overlayDiv.classList = "win";
@@ -89,8 +90,6 @@ class Game {
         } else {
             gameOverMsg.innerHTML = lose;
             overlayDiv.classList = "lose";
-            //const loseTitle = document.querySelector('h2.title');
-           // loseTitle.style.color='blue';
             startButton.innerHTML = "Try Again";
         }    
     }
@@ -103,6 +102,7 @@ class Game {
         if (startButton.innerHTML === "Try Again"){
             startButton.innerHTML = "Start Game";
         }
+
         Array.from(document.getElementsByClassName('key')).forEach( elem =>{
             elem.disabled = false;
             elem.classList = "key";

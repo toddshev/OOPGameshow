@@ -14,8 +14,7 @@ let game;
 
 startButton.addEventListener("click", (e)=> {
     game = new Game();
-    game.startGame();
-    console.log(game.activePhrase.phrase); 
+    game.startGame(); 
 });
 /**
  * Second event listener for "start game" allowing user to hit enter on keyboard
