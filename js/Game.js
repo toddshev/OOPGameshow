@@ -5,7 +5,13 @@
 class Game {
     constructor(){
         this.missed = 0;
-        this.phrases = [];
+        this.phrases = [
+            new Phrase('of all the things i have lost i miss my mind the most'),
+            new Phrase('get busy living or get busy dying'),
+            new Phrase('challenge accepted'),
+            new Phrase('panera is overpriced hospital food'),
+            new Phrase('i will get enough sleep when i am dead')
+        ];
         this.activePhrase = null;
     }
 
@@ -16,7 +22,6 @@ class Game {
         this.resetBoard();
         startButton.innerHTML = "Start Game";
         overlayDiv.style.display = 'none';
-        this.loadPhrases();
         this.activePhrase = this.getRandomPhrase();
         this.activePhrase.addPhraseToDisplay();
     }
@@ -27,8 +32,7 @@ class Game {
      */
     getRandomPhrase(){
         const randomIndex = Math.floor(Math.random() * this.phrases.length);
-        const phrase = new Phrase(this.phrases[randomIndex].phrase);
-        return phrase;
+        return this.phrases[randomIndex];
     }
 
     handleInteraction(button){
@@ -110,28 +114,6 @@ class Game {
     
         Array.from(triesArray).map(elem => {
             elem.firstChild.setAttribute('src',"images/liveHeart.png");
-        });
-    }
-
-    /**
-     * Loads phrases into game object's phrases property after game is created
-     */
-    loadPhrases(){
-        const phraseArray = [
-            {phrase:'of all the things i have lost i miss my mind the most'},
-            {phrase:'get busy living or get busy dying'},
-            {phrase:'challenge accepted'},
-            {phrase:'panera is overpriced hospital food'},
-            {phrase: 'i will get enough sleep when i am dead'},
-            {phrase: 'keep your friends close keep your enemies closer'},
-            {phrase: 'when you get to a fork in the road take it'},
-            {phrase: 'no one goes there any more because it is too crowded'},
-            {phrase: 'this one goes to eleven'},
-            {phrase: 'the early bird gets the worm but the second mouse gets the cheese'},
-            {phrase: 'do the magic hand thing'}
-        ];
-        phraseArray.forEach(phrase =>{
-            this.phrases.push(phrase);
         });
     }
 }

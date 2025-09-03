@@ -11,7 +11,7 @@ class Phrase {
      * Display phrase on game board
      */
     addPhraseToDisplay(){
-        const phrase = game.activePhrase.phrase.split('');
+        const phrase = this.phrase.split('');
         let phraseHTML = "<ul>";
         phrase.forEach(letter => {
             if (letter === ' '){
